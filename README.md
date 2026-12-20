@@ -8,7 +8,7 @@ Each lesson develops five results. Each result includes a statement, the idea be
 
 ## Editorial note
 
-Chapters 1–33 cover the lessons given from 18 November through 20 December 2026. This is a study edition, not a verbatim transcript. It draws on the available lesson text, excerpts and detailed course records. Where the original prose was unavailable, proofs and examples have been reconstructed. Check wording may differ from the original. No learner submissions or assessment notes are included.
+Chapters 1–33 cover the lessons given from 18 November through 20 December 2026. This edited study edition draws on the available lesson text, excerpts and detailed course records. Where the original prose was unavailable, proofs and examples have been reconstructed. Check wording may differ from the original. No learner submissions or assessment notes are included.
 
 ## Reading paths
 
@@ -20,3 +20,32 @@ Chapters 1–33 cover the lessons given from 18 November through 20 December 202
 - Read Chapters 28–33 for bounded scans, restart models, state reduction and robustness.
 
 For one short session, read a statement and proof idea, try the proof on paper, and then compare it with the proof in the book. Each check can be attempted separately.
+
+## Build locally
+
+Use Python 3.12 in a virtual environment. From the project root, run
+
+```sh
+python -m pip install -r requirements.txt
+python build.py
+python -m pretext validate --engine salve
+python -m http.server 8080 --directory output/web
+```
+
+Open [the study index](http://localhost:8080/). The web edition uses PreTeXt's CDN and MathJax for typesetting. The study index works independently of these services. The last chapter and checkpoint are stored only in the reader's browser.
+
+The editable sources live in [lessons](lessons/). Running `python build.py --source-only` creates the full PreTeXt XML in `source/main.ptx` with the Python standard library alone. A full build also creates the website under `output/web/`. Changes to these generated directories are overwritten on rebuild.
+
+## Add a chapter
+
+Use the next consecutive number, padded to at least two digits. Chapter 1 is dated 18 November 2026 and each subsequent chapter advances one day. Keep filenames and existing chapter numbers stable. The [first chapter](lessons/01.md) illustrates the supported Markdown subset.
+
+1. Begin with a single `#` title and a short introduction.
+2. Write exactly five `##` result titles in plain text. Under each one, start paragraphs with `**Statement.**`, `**Idea.**`, `**Proof.**`, `**Example.**`, `**Limit.**` and `**Check.**` in order. Separate paragraphs with blank lines.
+3. Use dollar delimiters for inline mathematics and double dollar delimiters for displays. Finish with `## References` and linked primary sources, giving precise locations when possible.
+4. Keep checks open. Use original mathematical prose and omit learner submissions, private notes and assessment history.
+5. Run the build and follow the validation results. The index, dates, result links and exercise links are generated from the sources. A reference such as Check 1.2 has a stable [direct link](https://mintcd.github.io/ftd/lesson-01.html#check-1-2).
+
+## Publication
+
+The daily lesson is authored here. GitHub Actions checks the book and produces the XML and web edition as a build artifact. To publish a verified version, update `ftd-revision.txt` on the main branch of [the Pages repository](https://github.com/mintcd/mintcd.github.io) to the full commit SHA from this repository. The website build uses that specific revision to generate the book under `/ftd/`. Reverting the revision file restores an earlier edition on the next successful build.

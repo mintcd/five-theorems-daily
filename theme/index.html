@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Theorems of the Day · Study index</title>
+<meta name="description" content="A daily book of proofs and exercises in probability, analysis and combinatorics for the average-case analysis of algorithms.">
+<style>
+:root{color-scheme:light;--bg:#fcfbf7;--ink:#172e2d;--teal:#086756;--line:#d5ddd4;--sub:#4c615e;--accent:#a94320}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 5.5% 2rem;max-width:1280px;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1em}
+nav,footer{padding:1.35rem 0;font-size:.92em}
+nav{border-bottom:1px solid var(--line)}
+nav a,footer a{text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}
+.mark{font:italic 1.6rem Georgia,serif;color:var(--ink);margin-right:auto;letter-spacing:-.06em}
+.mark span{color:var(--accent)}
+header{display:grid;grid-template-columns:1fr minmax(255px,31%);gap:4%;align-items:center;padding:clamp(2rem,6vw,4.35rem) 0}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.09;margin:0}
+h1{font-size:clamp(2.7rem,6.1vw,5.25rem);letter-spacing:-.048em;text-wrap:balance;max-width:15ch}
+h1 i{color:var(--teal)}
+p{margin:.75rem 0}
+.lede{font-size:clamp(1.05rem,2vw,1.22rem);max-width:48ch;color:var(--sub)}
+.label,time,.num,.counter{font:500 .84rem/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.label{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem}
+aside{background:#e8f1e9;padding:1.55rem 1.7rem;border-top:3px solid var(--teal)}
+aside h2{font-size:1.6rem;letter-spacing:-.02em;overflow-wrap:anywhere;line-height:1.16}
+aside p{font-size:.94rem;color:var(--sub)}
+#go{display:inline-block;background:var(--teal);padding:.64em 1.05em;color:white;text-decoration:none;border-radius:4px;margin-top:.5rem;font-weight:600}
+#go:hover{background:#10483d}
+#latest{display:inline-block;margin:.7rem 0 0;font-size:.96rem}
+#toolbar{border-block:1px solid var(--line);padding:1rem 0}
+label{display:block;font-size:.85em;font-weight:600;color:var(--sub)}
+input,select{display:block;width:100%;margin-top:.3em;font:400 1rem system-ui;color:var(--ink);background:white;border:1px solid #9aaca4;border-radius:4px;padding:.7rem}
+#search{flex:1 1 270px}#paths{flex:0 1 32%}#order{flex-basis:10rem}
+.counter{color:var(--sub);margin-top:1.3rem}
+.group{margin:2.6rem 0}
+.group h2{font-size:clamp(1.55rem,4vw,2rem);letter-spacing:-.03em;padding-bottom:1rem;border-bottom:1.5px solid var(--ink)}
+article{display:grid;align-items:baseline;grid-template-columns:3.2rem minmax(0,1fr) 8rem;column-gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.num{font-size:1.04rem;color:var(--accent)}
+time{justify-self:end;color:var(--sub)}
+h3{font-size:clamp(1.24rem,2.4vw,1.48rem);letter-spacing:-.014em;line-height:1.28;text-wrap:pretty}
+h3 a{color:var(--ink);text-decoration:none}h3 a:hover{text-decoration:underline}
+details{grid-column:2/4;margin-top:.5rem;font-size:.95rem}
+summary{cursor:pointer;color:var(--teal);width:fit-content}
+details[open] summary{margin-bottom:.65rem}
+.topic{display:grid;grid-template-columns:3.8rem 1fr auto;gap:.45rem;align-items:baseline;background:#f1f5ee;padding:.72rem .8rem;margin:.25rem 0;overflow-wrap:anywhere}
+.topic a:last-child{font-size:.9em}
+.topic span{color:var(--sub);font: .85rem ui-monospace,monospace}
+#empty{padding:1.25rem 0}
+footer{border-top:1px solid var(--line);color:var(--sub)}
+footer p{max-width:66ch}
+@media(max-width:780px){header{display:block}aside{margin-top:1.5rem}nav{gap:.7em}#paths,#order{flex:1 1 150px}#search{flex-basis:100%}article{grid-template-columns:2rem minmax(0,1fr);column-gap:.7rem}time{grid-column:2;justify-self:start;margin-top:.35rem}details{grid-column:2}.topic{grid-template-columns:2.6rem 1fr;padding:.6rem}.topic a:last-child{grid-column:2}h1{font-size:clamp(2.55rem,11vw,4.8rem)}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#142320;--ink:#eff4ed;--teal:#96dbc7;--sub:#bed0c7;--accent:#ffab87;--line:#456059}input,select,aside,.topic{background:#1e3731}#go{color:#122c25}#go:hover{background:#c9f3e5}}
+</style>
+</head>
+<body>
+<nav aria-label="Book"><span class="mark">∑<span>5</span></span><a href="reading.html">How to read</a><a href="five-theorems.html">Contents</a><a href="https://github.com/mintcd/five-theorems-daily">GitHub</a></nav>
+<header>
+<div>
+<div class="label">Average-case analysis of algorithms</div>
+<h1>Five Theorems <i>of the Day</i></h1>
+<p class="lede">How do random inputs shape the cost of an algorithm? Work through the mathematics one proof at a time, from the first collision to the longest run.</p>
+<a id="latest" href="lesson-01.html">Open the first chapter →</a>
+</div>
+<aside aria-label="Reading position">
+<div id="prompt" class="label">Start here</div>
+<h2 id="resumeTitle">One result at a time</h2>
+<p id="guide">Read the proof idea, try your own argument, then compare and attempt the check.</p>
+<a href="lesson-01.html" id="go">Begin chapter 1 →</a>
+</aside>
+</header>
+<main>
+<noscript><ol>@@LIST@@</ol></noscript>
+<section id="toolbar" class="row" aria-label="Find a result" hidden>
+<label id="search">Find a chapter or theorem<input type="search" id="q" placeholder="Try “martingale”, “probing” or “1.2”" autocomplete="off"></label>
+<label id="paths">Reading path<select id="path"><option value="">All topics</option></select></label>
+<label id="order">Chapter order<select id="sort"><option value="asc">First to last</option><option value="desc">Newest first</option></select></label>
+</section>
+<p id="stats" class="counter" role="status"></p>
+<div id="results"></div>
+</main>
+<footer><p>Chapters 1–33 form an edited study edition. Your reading position stays in this browser. You can bookmark any theorem or check directly.</p><a href="#toolbar">Back to search ↑</a></footer>
+<script>
+'use strict';
+const book=@@DATA@@;
+const sections=[[1,'Convergence, counting and conditioning'],[7,'Generating functions, probing and drift'],[13,'Markov chains, prediction and caching'],[17,'Martingales, stopping and renewal'],[23,'Weak convergence and Gaussian limits'],[28,'Hybrid probing and state reduction'],[34,'Further lessons']];
+const el=id=>document.getElementById(id);
+function tag(t,text,cls,href){
+  const node=document.createElement(t);
+  if(text) node.textContent=text;
+  if(cls) node.className=cls;
+  if(href) node.href=href;
+  return node;
+}
+function when(d){return new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}
+const last=book[book.length-1];
+el('latest').href=last.url;
+el('latest').textContent='Latest · Chapter '+last.n+' · '+when(last.date)+' →';
+function resume(){
+  try{
+    const p=JSON.parse(localStorage.getItem('ftd.position.v1'));
+    if(!p) return;
+    const c=book.find(x=>x.n===p.n);
+    if(!c||!Number.isInteger(p.j)||p.j<1||p.j>5) return;
+    const k=p.check?'check':'result';
+    el('prompt').textContent='Continue reading · '+p.n+'.'+p.j;
+    el('resumeTitle').textContent=c.topics[p.j-1];
+    el('guide').textContent=c.title;
+    el('go').href=c.url+'#'+k+'-'+p.n+'-'+p.j;
+    el('go').textContent=p.check?'Return to the check →':'Resume proof →';
+  }catch{}
+}
+resume();
+window.addEventListener('pageshow',resume);
+const paths=sections.filter(s=>s[0]<=last.n);
+for(const [n,title] of paths) el('path').add(new Option(title,String(n)));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[–—]/g,'-');
+function show(){
+  const q=norm(el('q').value.trim()), filter=Number(el('path').value);
+  const target=el('results');
+  target.replaceChildren();
+  let active=0,group,count=0;
+  let ordered=el('sort').value==='desc'?[...book].reverse():book;
+  for(const c of ordered){
+    const [n,title]=paths.filter(s=>s[0]<=c.n).pop();
+    if(filter&&filter!==n) continue;
+    const match=(s)=>norm(s).includes(q);
+    const exact=/^\d+(\.\d+)?$/.test(q);
+    const all=!q||String(c.n)===q||(!exact&&match(c.title));
+    const hits=c.topics.map((v,i)=>[v,i+1]).filter(([v,i])=>all||q===c.n+'.'+i||(!exact&&match(v)));
+    if(!hits.length) continue;
+    if(active!==n){
+      active=n;group=tag('section','','group');group.append(tag('h2',title));target.append(group);
+    }
+    const row=tag('article'),h=tag('h3'),date=tag('time',when(c.date)),topics=tag('details');
+    date.dateTime=c.date;
+    h.append(tag('a',c.title,'',c.url));
+    row.append(tag('span',String(c.n).padStart(2,'0'),'num'),h,date);
+    topics.append(tag('summary',q&&!all?hits.length+' matching result'+(hits.length===1?'':'s'):'5 results and checks'));
+    topics.open=!!q;
+    for(const [v,i] of hits){
+      const r=tag('div','','topic'),short=c.n+'-'+i;
+      const check=tag('a','Check →','',c.url+'#check-'+short);
+      check.setAttribute('aria-label','Check '+c.n+'.'+i);
+      r.append(tag('span',c.n+'.'+i),tag('a',v,'',c.url+'#result-'+short),check);topics.append(r);
+    }
+    row.append(topics);group.append(row);count+=hits.length;
+  }
+  let x=target.querySelectorAll('article').length;
+  el('stats').textContent=x+' chapter'+(x===1?'':'s')+' · '+count+' result'+(count===1?'':'s')+' · '+count+' check'+(count===1?'':'s');
+  if(!x) target.append(tag('p','No matches. Try a shorter title or choose All topics.'));
+}
+el('toolbar').hidden=false;
+el('q').addEventListener('input',show);
+el('path').addEventListener('change',show);
+el('sort').addEventListener('change',show);
+show();
+</script>
+</body>
+</html>
