@@ -20,12 +20,18 @@ field = re.compile(r"^\*\*(Statement|Idea|Proof|Example|Limit|Check)\.\*\*\s*", 
 S = ET.SubElement
 
 
+def prose(s):
+    """Turn TeX-style separators in names and ranges into en dashes."""
+    return re.sub(r'(?<=[\w)])--(?=[\w(])', '–', s)
+
+
 def text(parent, raw):
     def plain(s):
         if not s:
             return
         if '$' in s:
             raise ValueError(f'Unmatched math delimiter in {s[:130]!r}')
+        s = prose(s)
         if len(parent):
             parent[-1].tail = (parent[-1].tail or "") + s
         else:
@@ -41,9 +47,9 @@ def text(parent, raw):
                 raise ValueError(f"Bad math in {formula[:100]}")
             S(parent, 'md' if display else 'm', {'number':'no'} if display else {}).text = formula
         elif href:
-            S(parent, 'url', href=href).text = caption
+            S(parent, 'url', href=href).text = prose(caption)
         else:
-            S(parent, 'em').text = bold
+            S(parent, 'em').text = prose(bold)
         last = m.end()
     plain(raw[last:])
 
@@ -67,7 +73,7 @@ def convert(book, path):
     first, rest = raw.split('\n', 1)
     if not first.startswith("# ") or len(first) < 4:
         raise ValueError(f"{path} lacks a book title")
-    title = first[2:].strip()
+    title = prose(first[2:].strip())
     parts = heading.split(rest)
     if len(parts) != 13 or parts[-2].strip() != "References":
         raise ValueError(f"{path} requires five sections and references, got {parts[1::2]}")
@@ -79,7 +85,7 @@ def convert(book, path):
     paragraphs(intro, parts[0])
     topics = []
     for j in range(1, 6):
-        topic = parts[2*j - 1].strip()
+        topic = prose(parts[2*j - 1].strip())
         topics.append(topic)
         items = field.split(parts[2*j])
         if items[0].strip() or items[1::2] != FIELDS:
@@ -128,9 +134,20 @@ def assemble():
 
 def publish(catalog):
     folder = ROOT/'output/web'
+    # Reuse PreTeXt's section text so the study index also finds words in proofs
+    # and exercises. It can still run without the JavaScript libraries on the CDN.
+    search_path = folder/'lunr-pretext-search-index.js'
+    search = search_path.read_text(encoding="utf-8")
+    docs, _ = json.JSONDecoder().raw_decode(search.split('var ptx_lunr_docs = ', 1)[1])
+    sections = {d['id']: d['body'] for d in docs if d['id'].startswith('result-')}
+    extension = (ROOT/'theme/search.js').read_text(encoding="utf-8")
+    search_path.write_text(search + ';\n' + extension, encoding="utf-8")
     for chapter in catalog:
+        chapter['bodies'] = [sections[f'result-{chapter["n"]}-{j}'] for j in range(1,6)]
         path = folder/chapter["url"]
         body = path.read_text(encoding="utf-8")
+        if 'id="ptx-search-button"' not in body or 'pretext-read-aloud.js' in body:
+            raise ValueError(f'{path} has unexpected reader controls')
         for j in range(1,6):
             for anchor in ('result', 'check'):
                 if f'id="{anchor}-{chapter["n"]}-{j}"' not in body:

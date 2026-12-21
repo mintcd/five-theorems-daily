@@ -21,6 +21,8 @@ Chapters 1–33 cover the lessons given from 18 November through 20 December 202
 
 For one short session, read a statement and proof idea, try the proof on paper, and then compare it with the proof in the book. Each check can be attempted separately.
 
+Use **Search Book** in the PreTeXt toolbar to search across chapters. On the study index, enter a section number or a phrase from a title, proof, example or check. The index accepts “Galton–Watson”, “Galton-Watson” and “Galton Watson” for the same name.
+
 ## Build locally
 
 Use Python 3.12 in a virtual environment. From the project root, run
@@ -41,7 +43,7 @@ The editable sources live in [lessons](lessons/). Running `python build.py --sou
 Use the next consecutive number, padded to at least two digits. Chapter 1 is dated 18 November 2026 and each subsequent chapter advances one day. Keep filenames and existing chapter numbers stable. The [first chapter](lessons/01.md) illustrates the supported Markdown subset.
 
 1. Begin with a single `#` title and a short introduction.
-2. Write exactly five `##` result titles in plain text. Under each one, start paragraphs with `**Statement.**`, `**Idea.**`, `**Proof.**`, `**Example.**`, `**Limit.**` and `**Check.**` in order. Separate paragraphs with blank lines.
+2. Write exactly five `##` result titles in plain text. Use en dashes for paired names and ranges, as in Galton–Watson and 1–3. Under each title, start paragraphs with `**Statement.**`, `**Idea.**`, `**Proof.**`, `**Example.**`, `**Limit.**` and `**Check.**` in order. Separate paragraphs with blank lines.
 3. Use dollar delimiters for inline mathematics and double dollar delimiters for displays. Finish with `## References` and linked primary sources, giving precise locations when possible.
 4. Keep checks open. Use original mathematical prose and omit learner submissions, private notes and assessment history.
 5. Run the build and follow the validation results. The index, dates, result links and exercise links are generated from the sources. A reference such as Check 1.2 has a stable [direct link](https://mintcd.github.io/ftd/lesson-01.html#check-1-2).

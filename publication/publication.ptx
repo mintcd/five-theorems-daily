@@ -2,11 +2,11 @@
 <publication>
   <common><chunking level="1"/><tableofcontents level="2"/></common>
   <numbering><blocks level="1"/><exercises level="1" distinct="yes"/></numbering>
-  <html>
+  <html read-aloud="no">
     <resources host="cdn"/>
     <knowl proof="no" example="no" exercise-inline="no"/>
     <cross-references knowled="never"/>
-    <search variant="none"/>
+    <search variant="reference"/>
     <tableofcontents focused="yes" preexpanded-levels="0"/>
   </html>
 </publication>

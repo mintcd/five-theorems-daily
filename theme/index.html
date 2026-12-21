@@ -76,7 +76,7 @@ footer p{max-width:66ch}
 <main>
 <noscript><ol>@@LIST@@</ol></noscript>
 <section id="toolbar" class="row" aria-label="Find a result" hidden>
-<label id="search">Find a chapter or theorem<input type="search" id="q" placeholder="Try “martingale”, “probing” or “1.2”" autocomplete="off"></label>
+<label id="search">Search titles, proofs and checks<input type="search" id="q" placeholder="Try “Galton–Watson” or “1.2”" autocomplete="off"></label>
 <label id="paths">Reading path<select id="path"><option value="">All topics</option></select></label>
 <label id="order">Chapter order<select id="sort"><option value="asc">First to last</option><option value="desc">Newest first</option></select></label>
 </section>
@@ -118,7 +118,8 @@ resume();
 window.addEventListener('pageshow',resume);
 const paths=sections.filter(s=>s[0]<=last.n);
 for(const [n,title] of paths) el('path').add(new Option(title,String(n)));
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[–—]/g,'-');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[\s‐‑–—-]+/g,' ').replace(/’/g,"'").trim();
+for(const c of book) c.bodies=c.bodies.map(norm);
 function show(){
   const q=norm(el('q').value.trim()), filter=Number(el('path').value);
   const target=el('results');
@@ -131,7 +132,7 @@ function show(){
     const match=(s)=>norm(s).includes(q);
     const exact=/^\d+(\.\d+)?$/.test(q);
     const all=!q||String(c.n)===q||(!exact&&match(c.title));
-    const hits=c.topics.map((v,i)=>[v,i+1]).filter(([v,i])=>all||q===c.n+'.'+i||(!exact&&match(v)));
+    const hits=c.topics.map((v,i)=>[v,i+1]).filter(([v,i])=>all||q===c.n+'.'+i||(!exact&&(match(v)||c.bodies[i-1].includes(q))));
     if(!hits.length) continue;
     if(active!==n){
       active=n;group=tag('section','','group');group.append(tag('h2',title));target.append(group);
@@ -152,7 +153,7 @@ function show(){
   }
   let x=target.querySelectorAll('article').length;
   el('stats').textContent=x+' chapter'+(x===1?'':'s')+' · '+count+' result'+(count===1?'':'s')+' · '+count+' check'+(count===1?'':'s');
-  if(!x) target.append(tag('p','No matches. Try a shorter title or choose All topics.'));
+  if(!x) target.append(tag('p','No matches. Try a shorter phrase or choose All topics.'));
 }
 el('toolbar').hidden=false;
 el('q').addEventListener('input',show);
